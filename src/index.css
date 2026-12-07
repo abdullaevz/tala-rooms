@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Noto Serif Display", Georgia, "Times New Roman", serif;
+  --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --color-limestone: #F4EFE6;
+  --color-limestone-deep: #EAE2D3;
+  --color-parchment: #FAF7F2;
+  --color-spruce: #131A16;
+  --color-spruce-light: #1D2721;
+  --color-obsidian: #0E1310;
+  --color-ink: #1C1B18;
+  --color-ink-muted: #5A564D;
+  --color-brass: #9A7B4F;
+  --color-brass-light: #C4A476;
+  --color-hairline: rgba(28, 27, 24, 0.14);
+  --color-hairline-dark: rgba(244, 239, 230, 0.14);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-limestone);
+    color: var(--color-ink);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Bespoke scrollbar matching architectural limestone/brass palette */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #EFE9DD;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #B9AA92;
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #9A7B4F;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #9A7B4F;
+    outline-offset: 3px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-serif);
+  font-variation-settings: "opsz" 72;
+}
+
+.tabular-price {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Dotted menu leader line reminiscent of cloth-bound luxury hotel compendiums */
+.menu-leader {
+  background-image: radial-gradient(circle, rgba(28, 27, 24, 0.28) 1px, transparent 1px);
+  background-position: bottom 5px left 0;
+  background-size: 6px 2px;
+  background-repeat: repeat-x;
+}
+
+.menu-leader-dark {
+  background-image: radial-gradient(circle, rgba(244, 239, 230, 0.25) 1px, transparent 1px);
+  background-position: bottom 5px left 0;
+  background-size: 6px 2px;
+  background-repeat: repeat-x;
+}
+
+/* Hide scrollbar for horizontal category rails while keeping scroll */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
